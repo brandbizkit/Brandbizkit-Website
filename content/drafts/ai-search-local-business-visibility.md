@@ -2,7 +2,8 @@
 title: "Customers Are Asking AI Who to Hire. Is Your Business in the Answer?"
 description: "Use of AI tools for local business recommendations jumped from 6% to 45% in a year. Most owners say they're working on it — but the basics that feed AI answers are slipping."
 date: "2026-10-27"
-author: "Karla Kangleon"
+author: "Priya Nair"
+order: 3
 readTime: "3 min read"
 image: "/assets/insights/ai-search-local-business-visibility.jpg"
 imageAlt: "A shop owner on the phone while working at a laptop inside a cozy brick-walled café"

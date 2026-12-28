@@ -2,7 +2,8 @@
 title: "ASEAN Just Made AI for Small Businesses Official. Filipino Owners Shouldn't Wait for the Rollout."
 description: "ASEAN leaders adopted a Philippine-led declaration on AI-powered MSME growth. But only 14.9% of Philippine businesses use AI today, and the real barrier isn't access. It's knowing where to start."
 date: "2026-12-28"
-author: "Michael Nielsen"
+author: "Marisol Dela Cruz"
+order: 1
 readTime: "3 min read"
 image: "/assets/insights/asean-ai-declaration-filipino-small-business.jpg"
 imageAlt: "A row of small street-side shops in Cebu City, with a food stall, a shoe repair stand and a coffee kiosk"

@@ -2,7 +2,8 @@
 title: "AI Is Paying Off for Small Businesses. Just Not the Smallest Ones — Yet."
 description: "New 2026 data shows AI adoption at small businesses earning under $500K trails bigger peers by 27 points. The gap isn't interest or budget. It's knowing where AI fits in a business your size."
 date: "2026-10-03"
-author: "Michael Nielsen"
+author: "Jared Whitfield"
+order: 2
 readTime: "3 min read"
 image: "/assets/insights/small-business-ai-size-gap.jpg"
 imageAlt: "A small café counter with an espresso machine, potted plant and magazine shelf in morning light"

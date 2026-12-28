@@ -3,6 +3,7 @@ title: "The Philippines' Biggest Industry Just Rewrote Its AI Plan. Small Busine
 description: "IBPAP cut the outsourcing sector's 2028 targets — from $59B and 2.5M jobs to a lower, AI-shaped range — and renamed the goal '2 million AI-enabled workers.' The lesson for any small business: stop selling volume, start selling capability."
 date: "2026-09-08"
 author: "Karla Kangleon"
+order: 4
 readTime: "3 min read"
 image: "/assets/insights/philippine-bpo-ai-shift-small-business-lesson.jpg"
 imageAlt: "Two customer-service workers wearing headsets at computers in a shared office"

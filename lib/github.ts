@@ -40,6 +40,19 @@ export async function getRepoFile(
   }
 }
 
+/** List file names directly inside a repo directory (empty if it doesn't exist). */
+export async function listRepoDir(dir: string): Promise<string[]> {
+  try {
+    const res = await gh<{ name: string; type: string }[]>(
+      `/contents/${dir}?ref=${branch()}`
+    );
+    return res.filter((f) => f.type === "file").map((f) => f.name);
+  } catch (e) {
+    if (String(e).includes("→ 404")) return [];
+    throw e;
+  }
+}
+
 function repo(): string {
   return process.env.GITHUB_REPO || "brandbizkit/Brandbizkit-Website";
 }
