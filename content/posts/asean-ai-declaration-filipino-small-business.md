@@ -1,30 +1,42 @@
 ---
-title: "ASEAN Just Made AI for Small Businesses Official. Filipino Owners Shouldn't Wait for the Rollout."
-description: "ASEAN leaders adopted a Philippine-led declaration on AI-powered MSME growth. But only 14.9% of Philippine businesses use AI today, and the real barrier isn't access. It's knowing where to start."
-date: "2026-12-28"
-author: "Marisol Dela Cruz"
-order: 1
-readTime: "3 min read"
-image: "/assets/insights/asean-ai-declaration-filipino-small-business.jpg"
-imageAlt: "A row of small street-side shops in Cebu City, with a food stall, a shoe repair stand and a coffee kiosk"
+title: >-
+  ASEAN Just Made AI for Small Businesses Official. Filipino Owners Shouldn't
+  Wait for the Rollout.
+description: >-
+  ASEAN leaders adopted a Philippine-led declaration on AI-powered MSME growth.
+  But only 14.9% of Philippine businesses use AI today, and the real barrier
+  isn't access. It's knowing where to start.
+date: '2026-12-29'
+author: Marisol Dela Cruz
+readTime: 3 min read
+image: /assets/insights/asean-ai-declaration-filipino-small-business.jpg
+imageAlt: >-
+  A row of small street-side shops in Cebu City, with a food stall, a shoe
+  repair stand and a coffee kiosk
 videos: []
 charts:
-  - type: "donut"
-    title: "Filipino MSMEs planning to keep using AI in 2027"
-    unit: "%"
-    source: "Lalamove MSME survey via Daily Tribune, October 2026"
+  - type: donut
+    title: Filipino MSMEs planning to keep using AI in 2027
+    unit: '%'
+    source: 'Lalamove MSME survey via Daily Tribune, October 2026'
     data:
-      - { label: "Will keep using AI", value: 62.4 }
-      - { label: "No plans to", value: 37.6 }
-  - type: "bar"
-    title: "What Filipino MSMEs using AI actually use it for"
-    unit: "%"
-    source: "Lalamove MSME survey via Daily Tribune, October 2026"
+      - label: Will keep using AI
+        value: 62.4
+      - label: No plans to
+        value: 37.6
+  - type: bar
+    title: What Filipino MSMEs using AI actually use it for
+    unit: '%'
+    source: 'Lalamove MSME survey via Daily Tribune, October 2026'
     data:
-      - { label: "Creative work", value: 29.5 }
-      - { label: "Marketing", value: 27.8 }
-      - { label: "Research", value: 24.3 }
-      - { label: "Business operations", value: 18.4 }
+      - label: Creative work
+        value: 29.5
+      - label: Marketing
+        value: 27.8
+      - label: Research
+        value: 24.3
+      - label: Business operations
+        value: 18.4
 ---
 
 On November 15, in Manila, the leaders of all eleven ASEAN member states adopted a promise to the corner sari-sari store, the home baker and the online seller: AI is coming for you too, and it should be affordable.
