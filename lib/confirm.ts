@@ -4,7 +4,7 @@
  * The forms are public, so this must not become a spam relay:
  *  - nothing the visitor typed is copied into the email, except a first name
  *    that passes a strict letters-only check;
- *  - one confirmation per address per 24 hours;
+ *  - one confirmation of each type per address per 24 hours;
  *  - at most HOURLY_CAP confirmations per hour in total.
  */
 import growth from "@/content/growth-score.json";
@@ -19,7 +19,8 @@ const SIGN_OFF = "\n\nThe BrandBizkit team\nhttps://brandbizkit.com";
 const bookingUrl = () =>
   process.env.BOOKING_URL || "https://calendar.app.google/16imfyXFjEm9phXA6";
 
-type Mail = { subject: string; text: string };
+type Kind = "general" | "ai-school" | "growth-score" | "newsletter";
+type Mail = { kind: Kind; subject: string; text: string };
 
 function firstName(name?: string): string {
   const first = (name ?? "").trim().split(/\s+/)[0] ?? "";
@@ -28,6 +29,7 @@ function firstName(name?: string): string {
 
 function general(hi: string): Mail {
   return {
+    kind: "general",
     subject: "We got your message, thank you",
     text: `${hi}\n\nThanks for reaching out to BrandBizkit. Your message has arrived, and we'll get back to you within 2 business days.\n\nIf you'd like to add anything, just reply to this email.`,
   };
@@ -42,6 +44,7 @@ const LEVEL_LINES: Record<string, string> = {
 
 function aiSchool(hi: string, level?: string): Mail {
   return {
+    kind: "ai-school",
     subject: "AI School: book your assessment call",
     text: [
       hi,
@@ -90,6 +93,7 @@ function growthScore(hi: string, summary: string): Mail | null {
   }
 
   return {
+    kind: "growth-score",
     subject: `Your Growth Score: ${score}/100, ${level.label}`,
     text: [
       hi,
@@ -102,8 +106,8 @@ function growthScore(hi: string, summary: string): Mail | null {
 }
 
 /** Reserve a slot first, then count, so parallel requests can't slip past. */
-async function allowed(address: string): Promise<boolean> {
-  await logEvent(EVENT, "website", { to: address });
+async function allowed(address: string, kind: Kind): Promise<boolean> {
+  await logEvent(EVENT, "website", { to: address, kind });
   const db = getSupabaseAdmin();
   const since = (ms: number) => new Date(Date.now() - ms).toISOString();
 
@@ -112,6 +116,7 @@ async function allowed(address: string): Promise<boolean> {
     .select("type", { count: "exact", head: true })
     .eq("type", EVENT)
     .eq("payload->>to", address)
+    .eq("payload->>kind", kind)
     .gte("created_at", since(86_400_000));
   const all = await db
     .from("events")
@@ -125,7 +130,7 @@ async function allowed(address: string): Promise<boolean> {
 async function deliver(email: string, mail: Mail): Promise<void> {
   if (!process.env.SMTP_PASS || !SAFE_EMAIL.test(email)) return;
   try {
-    if (!(await allowed(email.toLowerCase()))) return;
+    if (!(await allowed(email.toLowerCase(), mail.kind))) return;
     await sendMail({ to: email, subject: mail.subject, text: mail.text + SIGN_OFF });
   } catch (e) {
     await logEvent("email.confirmation_failed", "website", { error: String(e) }).catch(() => {});
@@ -149,6 +154,7 @@ export async function confirmLead(lead: {
 
 export async function confirmSubscriber(email: string): Promise<void> {
   await deliver(email, {
+    kind: "newsletter",
     subject: "You're on the BrandBizkit list",
     text: "Hi there,\n\nThanks for signing up. We'll send you practical AI and business tips for small businesses.\n\nIf you didn't sign up, or want to be removed, just reply to this email.",
   });
