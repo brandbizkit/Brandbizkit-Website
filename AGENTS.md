@@ -64,5 +64,5 @@ Touch-points feeding Supabase, each tagged with a `source` for attribution:
 ## Planned pipeline extensions (scaffolding in place)
 
 - **Automated publishing**: cron/scheduled agent → `POST /api/agent/content` → deploy hook.
-- **Lead handling**: new leads/subscribers land in Supabase only. Claude Duet reads them through a read-only Supabase connector and suggests replies. The site sends no email yet.
+- **Lead handling**: new leads/subscribers land in Supabase only. Claude Duet reads them through a read-only Supabase connector and suggests replies. Each form lead is also emailed to `hello@brandbizkit.com` (`lib/notify.ts`, Hostinger SMTP; needs `SMTP_PASS` in Vercel).
 - **Agentic marketing**: daily agent run reads `/admin` event log + analytics, refreshes stale posts (`updated` frontmatter), logs new mentions, and fills missing transcripts.
