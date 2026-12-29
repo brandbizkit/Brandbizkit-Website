@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { insertLead, markLeadSynced } from "@/lib/db";
-import { forwardLeadToGhl } from "@/lib/ghl";
+import { insertLead } from "@/lib/db";
 
 const EXPERIENCE_LEVELS = new Set(["none", "some", "experienced"]);
 
@@ -40,7 +39,5 @@ export async function POST(req: NextRequest) {
     consent,
   };
   const id = await insertLead(lead);
-  const synced = await forwardLeadToGhl(lead);
-  if (synced) await markLeadSynced(id);
-  return NextResponse.json({ ok: true, id, synced });
+  return NextResponse.json({ ok: true, id });
 }

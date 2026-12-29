@@ -64,5 +64,5 @@ Touch-points feeding Supabase, each tagged with a `source` for attribution:
 ## Planned pipeline extensions (scaffolding in place)
 
 - **Automated publishing**: cron/scheduled agent → `POST /api/agent/content` → deploy hook.
-- **Automated emails**: new leads/subscribers land in Supabase + forward to GoHighLevel workflows (`GHL_WEBHOOK_URL` or `GHL_API_KEY`+`GHL_LOCATION_ID`), which handle sends today; a native sender can replace GHL later.
+- **Lead handling**: new leads/subscribers land in Supabase only. Claude Duet reads them through a read-only Supabase connector and suggests replies. The site sends no email yet.
 - **Agentic marketing**: daily agent run reads `/admin` event log + analytics, refreshes stale posts (`updated` frontmatter), logs new mentions, and fills missing transcripts.

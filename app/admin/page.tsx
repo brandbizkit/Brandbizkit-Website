@@ -187,13 +187,12 @@ export default async function AdminPage({
               <th className="p-3">Email</th>
               <th className="p-3">Source</th>
               <th className="p-3">AI experience</th>
-              <th className="p-3">GHL sync</th>
               <th className="p-3">Message</th>
             </tr>
           </thead>
           <tbody>
             {leads.length === 0 && (
-              <tr><td colSpan={7} className="p-4 text-brand-text/50">No leads yet — they land here (and forward to GoHighLevel if configured).</td></tr>
+              <tr><td colSpan={6} className="p-4 text-brand-text/50">No leads yet — they land here.</td></tr>
             )}
             {leads.slice(0, 25).map((l) => (
               <tr key={l.id} className="border-t border-brand-ink/10">
@@ -202,7 +201,6 @@ export default async function AdminPage({
                 <td className="p-3">{l.email}</td>
                 <td className="p-3">{l.source}</td>
                 <td className="p-3 text-brand-text/60">{l.experience_level ?? "—"}</td>
-                <td className="p-3">{l.synced_to_ghl ? "✅" : "—"}</td>
                 <td className="max-w-xs p-3 text-brand-text/70">
                   {l.message && l.message.length > 60 ? (
                     <details className="group">

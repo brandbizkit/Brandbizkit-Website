@@ -60,14 +60,6 @@ export async function insertLead(lead: {
   return data.id as string;
 }
 
-export async function markLeadSynced(id: string): Promise<void> {
-  const { error } = await getSupabaseAdmin()
-    .from("leads")
-    .update({ synced_to_ghl: true })
-    .eq("id", id);
-  if (error) throw new Error(`Supabase markLeadSynced failed: ${error.message}`);
-}
-
 export async function listLeads(): Promise<Lead[]> {
   const { data, error } = await getSupabaseAdmin()
     .from("leads")

@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 import { insertSubscriber } from "@/lib/db";
-import { forwardLeadToGhl } from "@/lib/ghl";
 
 const VALID_SOURCES = new Set(["newsletter", "footer", "popup_scroll", "popup_exit_insights"]);
 
@@ -20,6 +19,5 @@ export async function POST(req: NextRequest) {
   const pagePath = body.pagePath ? String(body.pagePath).slice(0, 300) : undefined;
 
   await insertSubscriber(email, name, source, pagePath);
-  await forwardLeadToGhl({ name: name ?? email, email, source });
   return NextResponse.json({ ok: true });
 }

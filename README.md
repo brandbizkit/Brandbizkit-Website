@@ -21,7 +21,7 @@ npm run dev            # http://localhost:3000
 | Automated schema | `lib/schema.ts` | JSON-LD (Organization, WebSite, BlogPosting, FAQPage, ItemList, VideoObject, Breadcrumbs) generated per page from content. Zero manual schema work |
 | GEO / AI-search layer | `lib/llm.ts`, `middleware.ts` | `/llms.txt`, `/llms-full.txt`, `/services.md`, per-page markdown mirrors (`/<slug>.md`), AI-crawler-friendly `robots.txt`, auto sitemap, RSS |
 | Video + transcripts | `content/videos.json` | Every video renders with an on-page transcript and VideoObject schema so AI engines can recommend specific videos |
-| CRM | `lib/db.ts` (SQLite in `data/`) | Leads + subscribers captured on-site; optional forwarding to GoHighLevel (`lib/ghl.ts`) so existing automations keep working |
+| CRM | `lib/db.ts`, `lib/supabase.ts` | Leads + subscribers captured on-site and stored in Supabase |
 | Admin CMS | `/admin` | Command center: leads, subscribers, content inventory, agent event log (`ADMIN_KEY`) |
 | Agent API | `/api/agent/*` | Authenticated write surface for AI agents: publish posts, attach video transcripts, log brand mentions (`AGENT_API_KEY`) |
 
