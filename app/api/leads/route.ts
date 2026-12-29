@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { insertLead } from "@/lib/db";
 import { emailLead } from "@/lib/notify";
+import { confirmLead } from "@/lib/confirm";
 
 const EXPERIENCE_LEVELS = new Set(["none", "some", "experienced"]);
 
@@ -40,6 +41,6 @@ export async function POST(req: NextRequest) {
     consent,
   };
   const id = await insertLead(lead);
-  await emailLead(lead);
+  await Promise.all([emailLead(lead), confirmLead(lead)]);
   return NextResponse.json({ ok: true, id });
 }

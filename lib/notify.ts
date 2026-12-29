@@ -6,6 +6,34 @@
 import nodemailer from "nodemailer";
 import { logEvent } from "@/lib/db";
 
+function mailbox() {
+  return process.env.SMTP_USER || "hello@brandbizkit.com";
+}
+
+/** Send from the site mailbox. Throws on failure; needs SMTP_PASS. */
+export async function sendMail(mail: {
+  to: string;
+  subject: string;
+  text: string;
+  replyTo?: { name: string; address: string };
+}): Promise<void> {
+  const user = mailbox();
+  const transport = nodemailer.createTransport({
+    host: process.env.SMTP_HOST || "smtp.hostinger.com",
+    port: 465,
+    secure: true,
+    auth: { user, pass: process.env.SMTP_PASS },
+    connectionTimeout: 8000,
+    greetingTimeout: 8000,
+    socketTimeout: 10000,
+  });
+  await transport.sendMail({
+    from: { name: "BrandBizkit", address: user },
+    ...mail,
+    to: { name: "", address: mail.to },
+  });
+}
+
 export async function emailLead(lead: {
   name: string;
   email: string;
@@ -15,24 +43,12 @@ export async function emailLead(lead: {
   pagePath?: string;
   experienceLevel?: string;
 }): Promise<void> {
-  const pass = process.env.SMTP_PASS;
-  if (!pass) return;
-  const user = process.env.SMTP_USER || "hello@brandbizkit.com";
+  if (!process.env.SMTP_PASS) return;
 
   try {
-    const transport = nodemailer.createTransport({
-      host: process.env.SMTP_HOST || "smtp.hostinger.com",
-      port: 465,
-      secure: true,
-      auth: { user, pass },
-      connectionTimeout: 8000,
-      greetingTimeout: 8000,
-      socketTimeout: 10000,
-    });
     const oneLine = (v: string) => v.replace(/[\r\n]+/g, " ").slice(0, 120);
-    await transport.sendMail({
-      from: { name: "BrandBizkit website", address: user },
-      to: process.env.LEAD_NOTIFY_TO || user,
+    await sendMail({
+      to: process.env.LEAD_NOTIFY_TO || mailbox(),
       replyTo: { name: oneLine(lead.name), address: lead.email },
       subject: `New website lead: ${oneLine(lead.name)} (${oneLine(lead.source ?? "website")})`,
       text: [
